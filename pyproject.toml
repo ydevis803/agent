@@ -1,0 +1,28 @@
+[project]
+name = "gmail-subscription-agent"
+version = "0.1.0"
+description = "Agente que analiza tus suscripciones a newsletters en Gmail, mide cuáles abres o borras y prepara acciones (baja, archivado, bloqueo)."
+requires-python = ">=3.10"
+dependencies = [
+  "google-api-python-client>=2.150",
+  "google-auth-oauthlib>=1.2",
+  "google-auth-httplib2>=0.2",
+  "anthropic>=1.4",
+  "pydantic>=2.6",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+gmail-subs = "gmail_subscription_agent.__main__:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["gmail_subscription_agent*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
