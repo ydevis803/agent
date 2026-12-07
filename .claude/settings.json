@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__Gmail__mark_thread_spam"
+    ]
+  }
+}
